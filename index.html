@@ -1,1 +1,569 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshBins | Wheelie Bin Cleaning Petersfield</title>
+<meta name="description" content="FreshBins provides affordable wheelie bin cleaning in Petersfield. Book a clean today. £6 for one bin or £10 for two.">
+
+<style>
+:root {
+  --green: #42df70;
+  --dark: #080d0a;
+  --panel: #121b15;
+  --muted: #a5b2a8;
+  --white: #f4fff6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,10,.96);
+  border-bottom: 1px solid #203027;
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #c4d0c7;
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: #07120a;
+  padding: 13px 23px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #70f291;
+  transform: translateY(-2px);
+}
+
+.hero {
+  padding: 105px 0;
+  background:
+    radial-gradient(ellipse at 80% 30%, #193d25 0%, transparent 55%),
+    var(--dark);
+}
+
+.hero-content { max-width: 700px; }
+
+.tag {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 570px;
+  margin-bottom: 30px;
+}
+
+section { padding: 85px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin-bottom: 10px;
+}
+
+.section-heading p { color: var(--muted); }
+
+.green { color: var(--green); }
+
+.prices {
+  background: #0d1510;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.price-card {
+  background: var(--panel);
+  border: 1px solid #263b2c;
+  border-radius: 15px;
+  padding: 35px;
+  text-align: center;
+}
+
+.price-card.featured {
+  border: 2px solid var(--green);
+}
+
+.price {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--green);
+  margin: 10px 0;
+}
+
+.price-card p { color: var(--muted); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: var(--panel);
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid #233529;
+}
+
+.step-number {
+  font-size: 30px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.step p { color: var(--muted); margin-top: 8px; }
+
+.booking {
+  background: #0d1510;
+}
+
+.booking-wrapper {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid #294331;
+}
+
+form {
+  display: grid;
+  gap: 17px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #080f0a;
+  border: 1px solid #34483a;
+  border-radius: 7px;
+  padding: 13px;
+  color: white;
+  font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--green);
+  border-color: var(--green);
+}
+
+input[type="date"] { color-scheme: dark; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#status {
+  color: var(--green);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.location-box {
+  background: var(--panel);
+  border: 1px solid #294331;
+  border-radius: 14px;
+  padding: 35px;
+  text-align: center;
+}
+
+.location-box p {
+  color: var(--muted);
+  margin: 12px 0 20px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid #26352a;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer strong { color: var(--green); }
+
+@media(max-width: 700px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 12px; }
+  .nav-links .button { padding: 9px 12px; }
+  .steps { grid-template-columns: 1fr; }
+  .price-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero { padding: 75px 0; }
+}
+
+@media(max-width: 420px) {
+  .nav-links a:not(.button) { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">FRESH<span>BINS.</span></a>
+      <div class="nav-links">
+        <a href="#prices">Prices</a>
+        <a href="#how">How it works</a>
+        <a href="#location">Location</a>
+        <a href="#booking" class="button">Book now</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="tag">Petersfield & surrounding areas</div>
+    <h1>A fresher bin.<br>A <span>cleaner home.</span></h1>
+    <p>
+      Get rid of the dirt and unpleasant smells.
+      FreshBins provides convenient, affordable
+      wheelie bin cleaning straight to your doorstep.
+    </p>
+    <a href="#booking" class="button">Book your clean →</a>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag">Simple pricing</div>
+      <h2>Our <span class="green">prices.</span></h2>
+      <p>Affordable cleaning without the hassle.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Single bin</h3>
+        <div class="price">£6</div>
+        <p>One wheelie bin cleaned.</p>
+      </div>
+
+      <div class="price-card featured">
+        <h3>Double deal</h3>
+        <div class="price">£10</div>
+        <p>Two wheelie bins cleaned.</p>
+        <br>
+        <span class="green">Best value</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag">Easy as 1, 2, 3</div>
+      <h2>How it <span class="green">works.</span></h2>
+      <p>A simple service designed around you.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Book online</h3>
+        <p>Choose your preferred date and send us a booking request.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>We collect</h3>
+        <p>We arrange collection of your wheelie bin.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Clean & return</h3>
+        <p>Your bin is cleaned and returned ready for use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag">Online booking</div>
+      <h2>Book your <span class="green">clean.</span></h2>
+      <p>Send us your preferred date and details.</p>
+    </div>
+
+    <div class="booking-wrapper">
+      <form id="bookingForm">
+
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" required
+                 placeholder="Your name">
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email"
+                   required placeholder="you@email.com">
+          </div>
+
+          <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel"
+                   required placeholder="Your number">
+          </div>
+        </div>
+
+        <div>
+          <label for="address">Your address / postcode</label>
+          <input id="address" name="address" required
+                 placeholder="Petersfield, postcode">
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="quantity">Number of bins</label>
+            <select id="quantity" name="quantity" required>
+              <option value="1">1 bin – £6</option>
+              <option value="2">2 bins – £10</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+
+        <div>
+          <label for="time">Preferred time</label>
+          <select id="time" name="time" required>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message">Additional information (optional)</label>
+          <textarea id="message" name="message" rows="3"
+                    placeholder="Anything we should know?"></textarea>
+        </div>
+
+        <div>
+          <p class="note">Your booking is a request, not a confirmed appointment. We will contact you to confirm availability and arrangements.</p>
+          <br>
+          <button type="submit" class="button" style="width:100%">
+            Send booking request →
+          </button>
+        </div>
+
+        <p id="status" role="status"></p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag">Where we operate</div>
+      <h2>Based in <span class="green">Petersfield.</span></h2>
+    </div>
+
+    <div class="location-box">
+      <h2>📍 Petersfield, Hampshire</h2>
+      <p>
+        FreshBins is based in Petersfield and serves
+        surrounding local areas, subject to availability.
+      </p>
+      <a class="button"
+         href="https://www.google.com/maps/search/?api=1&query=Petersfield+Hampshire"
+         target="_blank" rel="noopener">
+        Find Petersfield →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">FRESH<span>BINS.</span></div>
+    <p>Wheelie bin cleaning in Petersfield and surrounding areas.</p>
+    <p>© <span id="year"></span> FreshBins. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const BUSINESS_EMAIL = "lee_harry3@icloud.com";
+
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.getElementById("bookingForm").addEventListener(
+  "submit", function(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+
+    const quantity = Number(data.get("quantity"));
+    const price = quantity === 2 ? 10 : 6;
+
+    const booking = {
+      name: data.get("name"),
+      email: data.get("email"),
+      phone: data.get("phone"),
+      address: data.get("address"),
+      quantity: quantity,
+      date: data.get("date"),
+      time: data.get("time"),
+      message: data.get("message"),
+      price: price
+    };
+
+    const subject = encodeURIComponent(
+      "New FreshBins booking request"
+    );
+
+    const body = encodeURIComponent(
+`NEW FRESHBINS BOOKING REQUEST
+
+Name: ${booking.name}
+Email: ${booking.email}
+Phone: ${booking.phone}
+Address: ${booking.address}
+
+Number of bins: ${booking.quantity}
+Price: £${booking.price}
+Preferred date: ${booking.date}
+Preferred time: ${booking.time}
+
+Additional information:
+${booking.message}
+
+Please contact the customer to confirm availability.`
+    );
+
+    document.getElementById("status").textContent =
+      "Opening your email app with the booking details...";
+
+    window.location.href =
+      `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+  }
+);
+</script>
+
+</body>
+</html>
+
